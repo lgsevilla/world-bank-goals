@@ -1,0 +1,44 @@
+import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { map, Observable } from 'rxjs';
+import { Country } from '../models/country';
+import { DataPoint } from '../models/data-point';
+
+@Injectable({
+  providedIn: 'root',
+})
+export class WorldBankService {
+  private readonly apiUrl = 'https://api.worldbank.org/v2';
+  constructor(private http: HttpClient) {}
+
+  getCountries(): Observable<Country[]> {
+    const url = `${this.apiUrl}/country?format=json&per_page=300`;
+    return this.http.get<any>(url).pipe(
+      map((response) => {
+        const rows = response?.[1] ?? [];
+        return rows.map((c: any) => ({
+          id: c.id,
+          name: c.name,
+          region: c.region?.value,
+          incomeLevel: c.incomeLevel?.value,
+        } satisfies Country));
+      })
+    );
+  }
+
+  getIndicatorSeries(countryCode: string, indicatorId: string): Observable<DataPoint[]> {
+    const url =  `${this.apiUrl}/country/${countryCode}/indicator/${indicatorId}?format=json&per_page=60`;
+    return this.http.get<any>(url).pipe(
+      map((response) => {
+        const rows = response?.[1] ?? [];
+        return rows
+          .filter((r: any) => r.date)
+          .map((r: any) => ({
+          year: Number(r.date),
+          value: r.value,
+        } satisfies DataPoint))
+        .sort((a: DataPoint, b: DataPoint) => a.year - b.year);
+      })
+    );
+  }
+}

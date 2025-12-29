@@ -1,1 +1,19 @@
-<p>explore works!</p>
+<h2>Explore</h2>
+
+@if (loading) {
+  <p>Loading...</p>
+}
+
+@if (error) {
+  <p>{{ error }}</p>
+}
+
+@if (!loading && !error) {
+  <ul>
+    @for (c of countries; track c.id) {
+      <li>
+        {{ c.name }} ({{ c.id }})
+      </li>
+    }
+  </ul>
+}
