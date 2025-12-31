@@ -1,3 +1,22 @@
+.filters {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 12px 0;
+}
+
+.filters input {
+  min-width: 260px;
+  flex: 1;
+}
+
+.hint {
+  opacity: 0.8;
+  font-size: 0.95rem;
+  margin-top: 0;
+}
+
 .country-list {
   list-style: none;
   padding: 0;

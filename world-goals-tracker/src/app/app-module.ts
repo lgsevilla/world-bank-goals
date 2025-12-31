@@ -13,6 +13,7 @@ import { GoalsListComponent } from './pages/goals-list/goals-list';
 import { GoalFormComponent } from './pages/goal-form/goal-form';
 import { GoalChartComponent } from './pages/goal-chart/goal-chart';
 import { ExploreCountryComponent } from './pages/explore-country/explore-country';
+import { LineChartComponent } from './shared/line-chart/line-chart';
 
 @NgModule({
   declarations: [
@@ -24,7 +25,8 @@ import { ExploreCountryComponent } from './pages/explore-country/explore-country
     GoalsListComponent,
     GoalFormComponent,
     GoalChartComponent,
-    ExploreCountryComponent
+    ExploreCountryComponent,
+    LineChartComponent
   ],
   imports: [
     BrowserModule,

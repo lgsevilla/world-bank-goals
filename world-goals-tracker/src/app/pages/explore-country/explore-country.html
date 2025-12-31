@@ -17,66 +17,13 @@
   <p>Loading...</p>
 } @else if (error) {
   <p>{{ error }}</p>
-} @else if (series.length === 0) {
-  <p>No time series data available for this indicator.</p>
 } @else {
-  <svg
-    class="chart"
-    viewBox="0 0 600 240"
-    preserveAspectRatio="none"
-    (mousemove)="onMouseMove($event)"
-    (mouseleave)="onMouseLeave()"
-  >
-    <!-- axes -->
-    <line x1="40" y1="10" x2="40" y2="210" class="axis" />
-    <line x1="40" y1="210" x2="590" y2="210" class="axis" />
-
-    <!-- series line -->
-    <path [attr.d]="buildPath(series)" class="series-line"></path>
-
-    <!-- dots -->
-    @for (p of series; track p.year) {
-      <circle
-        [attr.cx]="xFor(p.year)"
-        [attr.cy]="yFor(p.value!)"
-        r="2"
-        class="dot"
-      >
-        <title>{{ p.year }}: {{ p.value }}</title>
-      </circle>
-    }
-
-    <!-- hover crosshair + tooltip -->
-    @if (hovered) {
-      <line
-        [attr.x1]="hoverX"
-        y1="10"
-        [attr.x2]="hoverX"
-        y2="210"
-        class="hover-line"
-      />
-
-      <circle
-        [attr.cx]="hoverX"
-        [attr.cy]="hoverY"
-        r="4"
-        class="hover-dot"
-      ></circle>
-
-      <text
-        [attr.x]="hoverX + 6"
-        [attr.y]="hoverY - 6"
-        class="hover-label"
-      >
-        {{ hovered.year }} · {{ hovered.value }}
-      </text>
-    }
-  </svg>
-
-  <p class="hint">
-    Showing {{ series[0].year }} → {{ series[series.length - 1].year }}
-    · Latest: {{ series[series.length - 1].value }} ({{ series[series.length - 1].year }})
-  </p>
+  <app-line-chart
+    [points]="series"
+    [targetValue]="null"
+    [title]="countryCode"
+    [subtitle]="selectedIndicatorName"
+  ></app-line-chart>
 
   <p>
     <a routerLink="/explore">← Back to countries</a>

@@ -5,10 +5,35 @@
 } @else if (error) {
   <p>{{ error }}</p>
 } @else {
-  <p>Select a country to explore indicators.</p>
+  <section class="filters">
+    <input
+      type="search"
+      placeholder="Search by country name or code (e.g., Spain, ESP)"
+      (input)="setQuery(($any($event.target)).value)"
+    />
+
+    <select [value]="region" (change)="setRegion(($any($event.target)).value)">
+      <option value="all">All regions</option>
+      @for (r of regions; track r) {
+        <option [value]="r">{{ r }}</option>
+      }
+    </select>
+
+    <select [value]="limit" (change)="setLimit(($any($event.target)).value)">
+      <option value="25">Show 25</option>
+      <option value="50">Show 50</option>
+      <option value="100">Show 100</option>
+      <option value="300">Show 300</option>
+    </select>
+  </section>
+
+  <p class="hint">
+    Showing {{ view.length }} of {{ countries.length }} countries.
+    Click a country to explore indicators.
+  </p>
 
   <ul class="country-list">
-    @for (c of countries; track c.id) {
+    @for (c of view; track c.id) {
       <li>
         <a [routerLink]="['/explore', c.id]">
           <strong>{{ c.name }}</strong>
