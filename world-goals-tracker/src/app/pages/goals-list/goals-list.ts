@@ -73,9 +73,9 @@ export class GoalsListComponent implements OnInit {
     } else if (this.sort === 'targetYearDesc') {
       result.sort((a, b) => (b.targetYear ?? 0) - (a.targetYear ?? 0));
     } else if (this.sort === 'createdAsc') {
-      result.sort((a, b) => (b.createdAt ?? '').localeCompare(a.createdAt ?? ''));
-    } else { // createdDesc
       result.sort((a, b) => (a.createdAt ?? '').localeCompare(b.createdAt ?? ''));
+    } else { 
+      result.sort((a, b) => (b.createdAt ?? '').localeCompare(a.createdAt ?? ''));
     }
 
     this.goals = result;
