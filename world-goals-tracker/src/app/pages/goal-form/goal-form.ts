@@ -87,6 +87,7 @@ export class GoalFormComponent implements OnInit {
   }
 
   submit(): void {
+    console.log('SUBMIT clicked', this.form.value, this.form.valid, this.form.errors, this.form.controls);
     this.error = '';
     if (this.form.invalid) {
       this.form.markAllAsTouched();

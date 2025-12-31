@@ -54,34 +54,36 @@
     <ul>
       @for (g of goals; track g.id) {
         <li>
-            <input
-              type="checkbox"
-              [checked]="isSelected(g.id)"
-              (change)="toggleSelected(g.id, ($any($event.target)).checked)"
-            />
+          <input
+            type="checkbox"
+            [checked]="isSelected(g.id)"
+            (change)="toggleSelected(g.id, ($any($event.target)).checked)"
+          />
 
-            <strong>{{ g.title }}</strong>
-            <strong>{{ g.title }}</strong>
-            ({{ g.countryCode }} · {{ g.indicatorId }} → {{ g.targetValue }} by {{ g.targetYear }})
-            <a [routerLink]="['/goals', g.id, 'edit']">Edit</a>
-            <button type="button" (click)="deleteGoal(g.id)">Delete</button>
+          <strong>{{ g.title }}</strong>
+          ({{ g.countryCode }} · {{ g.indicatorId }} → {{ g.targetValue }} by {{ g.targetYear }})
 
-            @let p = progressByGoalId[g.id ?? ''];
+          <a [routerLink]="['/goals', g.id, 'edit']">Edit</a>
+          <button type="button" (click)="deleteGoal(g.id)">Delete</button>
 
-            @if (!p) {
+          @let p = progressByGoalId[g.id ?? ''];
+
+          @if (!p) {
             <p>Calculating progress...</p>
-            } @else if (p.label === 'no_data') {
+          } @else if (p.label === 'no_data') {
             <p>No data available for this indicator.</p>
-            } @else {
+          } @else {
             <p>
-                Latest: {{ p.currentValue }} ({{ p.currentYear }}) · Progress: {{ p.percent }}%
-                @if (p.label === 'on_track') { ✅ } @else { ⚠️ }
+              Latest: {{ p.currentValue }} ({{ p.currentYear }})
+              · Progress: {{ p.percent }}%
+              @if (p.label === 'on_track') { ✅ } @else { ⚠️ }
             </p>
 
             <div class="progress">
-                <div class="bar" [style.width.%]="p.percent"></div>
+              <div class="bar" [style.width.%]="p.percent ?? 0"></div>
+              <div class="bar" [style.width.%]="p.percent ?? 0">{{ p.percent }}%</div>
             </div>
-            }
+          }
         </li>
       }
     </ul>

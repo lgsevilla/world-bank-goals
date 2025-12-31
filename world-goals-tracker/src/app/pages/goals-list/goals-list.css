@@ -9,7 +9,14 @@
 
 .bar {
   height: 100%;
-  width: 0%;
+  background: #4caf50;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  font-size: 10px;
+  color: #fff;
+  padding-right: 4px;
+  box-sizing: border-box;
 }
 
 .bulkbar {
@@ -18,11 +25,18 @@
   align-items: center;
   margin: 10px 0;
 }
+
 .bulkbar button[disabled] {
   opacity: 0.6;
 }
+
 li {
   display: flex;
+  flex-wrap: wrap;
   gap: 10px;
   align-items: flex-start;
+}
+
+.progress {
+  flex-basis: 100%;
 }

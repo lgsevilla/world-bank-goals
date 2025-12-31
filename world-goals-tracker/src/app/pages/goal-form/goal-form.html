@@ -4,7 +4,7 @@
   <p>{{ error }}</p>
 }
 
-<form (ngSubmit)="submit()">
+<form (ngSubmit)="submit()" [formGroup]="form">
   <label>
     Title
     <input type="text" [formControl]="form.controls.title" />

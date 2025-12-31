@@ -131,8 +131,8 @@ export class GoalsListComponent implements OnInit {
             this.progressByGoalId[goalId] = this.buildProgress(g, cached);
             return true;
           }),
-          catchError(() => {
-            this.error = 'WorldBank proress error.';
+          catchError((err) => {
+            console.error('WorldBank progress error', err);
             this.latestCache[key] = null;
             this.progressByGoalId[goalId] = {
               currentValue: null,
@@ -251,7 +251,7 @@ export class GoalsListComponent implements OnInit {
     const ids = Array.from(this.selectedIds);
     if (ids.length === 0) return;
 
-    if (!confirm(`Delete ${ids.length} selected goals?`)) return;
+    if (!confirm(`Delete ${ids.length} selected goal(s)?`)) return;
 
     this.deletingSelected = true;
     this.error = '';
