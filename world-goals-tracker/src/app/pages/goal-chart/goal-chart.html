@@ -16,18 +16,75 @@
   @if (series.length === 0) {
     <p>No time series data available.</p>
   } @else {
-    <!-- Simple SVG line chart -->
-    <svg class="chart" viewBox="0 0 600 240" preserveAspectRatio="none">
-      <!-- axes -->
-      <line x1="40" y1="10" x2="40" y2="210" />
-      <line x1="40" y1="210" x2="590" y2="210" />
+    <svg
+      class="chart"
+      viewBox="0 0 600 240"
+      preserveAspectRatio="none"
+      (mousemove)="onMouseMove($event)"
+      (mouseleave)="onMouseLeave()"
+    >
+      <line x1="40" y1="10" x2="40" y2="210" class="axis" />
+      <line x1="40" y1="210" x2="590" y2="210" class="axis" />
 
-      <!-- line path -->
-      <path [attr.d]="buildPath(series)" fill="none" stroke="black" stroke-width="2"></path>
+      @if (goal.targetValue != null) {
+        <line
+          x1="40"
+          [attr.y1]="yFor(goal.targetValue)"
+          x2="590"
+          [attr.y2]="yFor(goal.targetValue)"
+          class="target-line"
+        />
+        <text
+          x="590"
+          [attr.y]="yFor(goal.targetValue) - 4"
+          text-anchor="end"
+          class="target-label"
+        >
+          Target {{ goal.targetValue }}
+        </text>
+      }
+
+      <path [attr.d]="buildPath(series)" class="series-line"></path>
+      @for (p of series; track p.year) {
+        <circle
+          [attr.cx]="xFor(p.year)"
+          [attr.cy]="yFor(p.value!)"
+          r="2"
+          class="dot"
+        >
+          <title>{{ p.year }}: {{ p.value }}</title>
+        </circle>
+      }
+
+      @if (hovered) {
+        <line
+          [attr.x1]="hoverX"
+          y1="10"
+          [attr.x2]="hoverX"
+          y2="210"
+          class="hover-line"
+        />
+
+        <circle
+          [attr.cx]="hoverX"
+          [attr.cy]="hoverY"
+          r="4"
+          class="hover-dot"
+        ></circle>
+
+        <text
+          [attr.x]="hoverX + 6"
+          [attr.y]="hoverY - 6"
+          class="hover-label"
+        >
+          {{ hovered.year }} · {{ hovered.value }}
+        </text>
+      }
     </svg>
 
     <p class="hint">
       Showing {{ series[0].year }} → {{ series[series.length - 1].year }}
+      · Latest: {{ series[series.length - 1].value }} ({{ series[series.length - 1].year }})
     </p>
   }
 }

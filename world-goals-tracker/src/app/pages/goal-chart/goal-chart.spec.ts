@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { GoalChart } from './goal-chart';
+import { GoalChartComponent } from './goal-chart';
 
 describe('GoalChart', () => {
-  let component: GoalChart;
-  let fixture: ComponentFixture<GoalChart>;
+  let component: GoalChartComponent;
+  let fixture: ComponentFixture<GoalChartComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [GoalChart]
+      declarations: [GoalChartComponent]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(GoalChart);
+    fixture = TestBed.createComponent(GoalChartComponent);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });
