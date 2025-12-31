@@ -1,0 +1,20 @@
+@if (loading) {
+  <p>Loading...</p>
+} @else if (error) {
+  <p>{{ error }}</p>
+} @else {
+  @if (goals.length === 0) {
+    <p>No goals yet.</p>
+  } @else {
+    <ul>
+      @for (g of goals; track g.id) {
+        <li>
+          <strong>{{ g.title }}</strong>
+          ({{ g.countryCode }} · {{ g.indicatorId }} → {{ g.targetValue }} by {{ g.targetYear }})
+          <a [routerLink]="['/goals', g.id, 'edit']">Edit</a>
+          <button type="button" (click)="deleteGoal(g.id)">Delete</button>
+        </li>
+      }
+    </ul>
+  }
+}

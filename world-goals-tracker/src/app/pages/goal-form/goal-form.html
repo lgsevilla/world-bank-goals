@@ -1,0 +1,62 @@
+<h2>@if (goalId) { Edit Goal } @else { New Goal }</h2>
+
+@if (error) {
+  <p>{{ error }}</p>
+}
+
+<form (ngSubmit)="submit()">
+  <label>
+    Title
+    <input type="text" [formControl]="form.controls.title" />
+  </label>
+  @if (form.controls.title.touched && form.controls.title.invalid) {
+    <small>Title is required (min 3 chars).</small>
+  }
+
+  <label>
+    Country Code (ISO3)
+    <input type="text" [formControl]="form.controls.countryCode" />
+  </label>
+
+  <label>
+    Indicator ID
+    <input type="text" [formControl]="form.controls.indicatorId" />
+  </label>
+
+  <label>
+    Target Value
+    <input type="number" [formControl]="form.controls.targetValue" />
+  </label>
+
+  <label>
+    Target Year
+    <input type="number" [formControl]="form.controls.targetYear" />
+  </label>
+
+  <label>
+    Direction
+    <select [formControl]="form.controls.direction">
+      <option value="increase">Increase</option>
+      <option value="decrease">Decrease</option>
+    </select>
+  </label>
+
+  <label>
+    Status
+    <select [formControl]="form.controls.status">
+      <option value="active">Active</option>
+      <option value="completed">Completed</option>
+      <option value="archived">Archived</option>
+    </select>
+  </label>
+
+  <label>
+    Notes
+    <textarea [formControl]="form.controls.notes"></textarea>
+  </label>
+
+  <button type="submit" [disabled]="saving">
+    @if (saving) { Saving... } @else { Save }
+  </button>
+  <a routerLink="/goals">Cancel</a>
+</form>

@@ -1,5 +1,5 @@
 <nav>
-  <a routerLink="/">Home</a>
-  <a routerLink="/explore">Explore</a>
-  <a routerLink="/goals">My Goals</a>
+  <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
+  <a routerLink="/explore" routerLinkActive="active">Explore</a>
+  <a routerLink="/goals" routerLinkActive="active">My Goals</a>
 </nav>

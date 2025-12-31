@@ -1,6 +1,7 @@
 import { NgModule, provideBrowserGlobalErrorListeners } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { provideHttpClient } from '@angular/common/http';
+import { ReactiveFormsModule } from '@angular/forms';
 
 import { AppRoutingModule } from './app-routing-module';
 import { App } from './app';
@@ -8,6 +9,8 @@ import { NavbarComponent } from './core/navbar/navbar';
 import { HomeComponent } from './pages/home/home';
 import { ExploreComponent } from './pages/explore/explore';
 import { GoalsComponent } from './pages/goals/goals';
+import { GoalsListComponent } from './pages/goals-list/goals-list';
+import { GoalFormComponent } from './pages/goal-form/goal-form';
 
 @NgModule({
   declarations: [
@@ -15,11 +18,14 @@ import { GoalsComponent } from './pages/goals/goals';
     NavbarComponent,
     HomeComponent,
     ExploreComponent,
-    GoalsComponent
+    GoalsComponent,
+    GoalsListComponent,
+    GoalFormComponent
   ],
   imports: [
     BrowserModule,
-    AppRoutingModule
+    AppRoutingModule,
+    ReactiveFormsModule
   ],
   providers: [
     provideBrowserGlobalErrorListeners(),
