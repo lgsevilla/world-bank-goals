@@ -1,3 +1,24 @@
+<section class="toolbar">
+  <input
+    type="search"
+    placeholder="Search goals..."
+    (input)="setSearch(($any($event.target)).value)"
+  />
+
+  <select (change)="setStatus(($any($event.target)).value)">
+    <option value="all">All statuses</option>
+    <option value="active">Active</option>
+    <option value="completed">Completed</option>
+    <option value="archived">Archived</option>
+  </select>
+
+  <select (change)="setSort(($any($event.target)).value)">
+    <option value="createdDesc">Newest</option>
+    <option value="targetYearAsc">Target year (asc)</option>
+    <option value="targetYearDesc">Target year (desc)</option>
+  </select>
+</section>
+
 @if (loading) {
   <p>Loading...</p>
 } @else if (error) {
