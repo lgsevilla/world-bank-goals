@@ -7,6 +7,7 @@ import { DataPoint } from '../models/data-point';
 @Injectable({
   providedIn: 'root',
 })
+
 export class WorldBankService {
   private http = inject(HttpClient);
   private readonly apiUrl = 'https://api.worldbank.org/v2';
@@ -38,6 +39,20 @@ export class WorldBankService {
             value: r.value,
           } satisfies DataPoint))
           .sort((a: DataPoint, b: DataPoint) => a.year - b.year);
+      })
+    );
+  }
+
+  getLatestIndicatorValue(countryCode: string, indicatorId: string): Observable<DataPoint | null> {
+    return this.getIndicatorSeries(countryCode, indicatorId).pipe(
+      map((series) => {
+        for (let i = series.length - 1; i >= 0; i--) {
+          const dp = series[i];
+          if (dp.value !== null && dp.value !== undefined) {
+            return dp;
+          }
+        }
+        return null;
       })
     );
   }

@@ -20,6 +20,29 @@
   </select>
 </section>
 
+<section class="bulkbar">
+  <label>
+    <input
+      type="checkbox"
+      [checked]="allVisibleSelected"
+      (change)="selectAllVisible(($any($event.target)).checked)"
+    />
+    Select all shown
+  </label>
+
+  <button
+    type="button"
+    (click)="deleteSelected()"
+    [disabled]="selectedCount === 0 || deletingSelected"
+  >
+    @if (deletingSelected) { Deleting... } @else { Delete selected ({{ selectedCount }}) }
+  </button>
+
+  <button type="button" (click)="clearSelection()" [disabled]="selectedCount === 0">
+    Clear selection
+  </button>
+</section>
+
 @if (loading) {
   <p>Loading...</p>
 } @else if (error) {
@@ -31,10 +54,34 @@
     <ul>
       @for (g of goals; track g.id) {
         <li>
-          <strong>{{ g.title }}</strong>
-          ({{ g.countryCode }} · {{ g.indicatorId }} → {{ g.targetValue }} by {{ g.targetYear }})
-          <a [routerLink]="['/goals', g.id, 'edit']">Edit</a>
-          <button type="button" (click)="deleteGoal(g.id)">Delete</button>
+            <input
+              type="checkbox"
+              [checked]="isSelected(g.id)"
+              (change)="toggleSelected(g.id, ($any($event.target)).checked)"
+            />
+
+            <strong>{{ g.title }}</strong>
+            <strong>{{ g.title }}</strong>
+            ({{ g.countryCode }} · {{ g.indicatorId }} → {{ g.targetValue }} by {{ g.targetYear }})
+            <a [routerLink]="['/goals', g.id, 'edit']">Edit</a>
+            <button type="button" (click)="deleteGoal(g.id)">Delete</button>
+
+            @let p = progressByGoalId[g.id ?? ''];
+
+            @if (!p) {
+            <p>Calculating progress...</p>
+            } @else if (p.label === 'no_data') {
+            <p>No data available for this indicator.</p>
+            } @else {
+            <p>
+                Latest: {{ p.currentValue }} ({{ p.currentYear }}) · Progress: {{ p.percent }}%
+                @if (p.label === 'on_track') { ✅ } @else { ⚠️ }
+            </p>
+
+            <div class="progress">
+                <div class="bar" [style.width.%]="p.percent"></div>
+            </div>
+            }
         </li>
       }
     </ul>
