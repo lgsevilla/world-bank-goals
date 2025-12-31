@@ -1,18 +1,19 @@
-<h2>Explore</h2>
+<h2>Explore Countries</h2>
 
 @if (loading) {
   <p>Loading...</p>
-}
-
-@if (error) {
+} @else if (error) {
   <p>{{ error }}</p>
-}
+} @else {
+  <p>Select a country to explore indicators.</p>
 
-@if (!loading && !error) {
-  <ul>
+  <ul class="country-list">
     @for (c of countries; track c.id) {
       <li>
-        {{ c.name }} ({{ c.id }})
+        <a [routerLink]="['/explore', c.id]">
+          <strong>{{ c.name }}</strong>
+          <span class="meta">({{ c.id }}) · {{ c.region }} · {{ c.incomeLevel }}</span>
+        </a>
       </li>
     }
   </ul>
