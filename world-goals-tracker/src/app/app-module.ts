@@ -11,6 +11,7 @@ import { ExploreComponent } from './pages/explore/explore';
 import { GoalsComponent } from './pages/goals/goals';
 import { GoalsListComponent } from './pages/goals-list/goals-list';
 import { GoalFormComponent } from './pages/goal-form/goal-form';
+import { GoalChartComponent } from './pages/goal-chart/goal-chart';
 
 @NgModule({
   declarations: [
@@ -20,7 +21,8 @@ import { GoalFormComponent } from './pages/goal-form/goal-form';
     ExploreComponent,
     GoalsComponent,
     GoalsListComponent,
-    GoalFormComponent
+    GoalFormComponent,
+    GoalChartComponent
   ],
   imports: [
     BrowserModule,

@@ -63,6 +63,7 @@
           <strong>{{ g.title }}</strong>
           ({{ g.countryCode }} · {{ g.indicatorId }} → {{ g.targetValue }} by {{ g.targetYear }})
 
+          <a [routerLink]="['/goals', g.id, 'chart']">Chart</a>
           <a [routerLink]="['/goals', g.id, 'edit']">Edit</a>
           <button type="button" (click)="deleteGoal(g.id)">Delete</button>
 

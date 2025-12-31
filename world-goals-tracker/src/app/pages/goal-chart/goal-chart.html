@@ -1,0 +1,33 @@
+<h2>Goal Chart</h2>
+
+@if (loading) {
+  <p>Loading...</p>
+} @else if (error) {
+  <p>{{ error }}</p>
+} @else if (!goal) {
+  <p>Goal not found.</p>
+} @else {
+  <p>
+    <strong>{{ goal.title }}</strong><br />
+    {{ goal.countryCode }} · {{ goal.indicatorId }}<br />
+    Target: {{ goal.targetValue }} by {{ goal.targetYear }}
+  </p>
+
+  @if (series.length === 0) {
+    <p>No time series data available.</p>
+  } @else {
+    <!-- Simple SVG line chart -->
+    <svg class="chart" viewBox="0 0 600 240" preserveAspectRatio="none">
+      <!-- axes -->
+      <line x1="40" y1="10" x2="40" y2="210" />
+      <line x1="40" y1="210" x2="590" y2="210" />
+
+      <!-- line path -->
+      <path [attr.d]="buildPath(series)" fill="none" stroke="black" stroke-width="2"></path>
+    </svg>
+
+    <p class="hint">
+      Showing {{ series[0].year }} → {{ series[series.length - 1].year }}
+    </p>
+  }
+}
