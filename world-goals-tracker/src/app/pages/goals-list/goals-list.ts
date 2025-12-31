@@ -1,5 +1,5 @@
 import { Component, OnInit, inject, ChangeDetectorRef } from '@angular/core';
-import { GoalsService } from '../../services/goalsservice';
+import { GoalsService } from '../../services/goals-service';
 import { Goal } from '../../models/goal';
 
 @Component({

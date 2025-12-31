@@ -1,8 +1,12 @@
 import { Component, OnInit, inject, ChangeDetectorRef } from '@angular/core';
 import { FormBuilder, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
-import { GoalsService } from '../../services/goalsservice';
+import { GoalsService } from '../../services/goals-service';
 import { Goal } from '../../models/goal';
+import { Country } from '../../models/country';
+import { Indicator } from '../../models/indicator';
+import { WorldBankService } from '../../services/world-bank';
+import { INDICATORS } from '../../data/indicators'
 
 @Component({
   selector: 'app-goal-form',
@@ -16,6 +20,12 @@ export class GoalFormComponent implements OnInit {
   private router = inject(Router);
   private goalsService = inject(GoalsService);
   private cdr = inject(ChangeDetectorRef);
+  private wb = inject(WorldBankService);
+
+  countries: Country[] = [];
+  countriesLoading = true;
+
+  indicators: Indicator[] = INDICATORS;
 
   saving = false;
   error = '';
@@ -38,6 +48,19 @@ export class GoalFormComponent implements OnInit {
   });
 
   ngOnInit(): void {
+    this.wb.getCountries().subscribe({
+      next: (data) => {
+        this.countries = data;
+        this.countriesLoading = false;
+        this.cdr.detectChanges();
+      },
+      error: () => {
+        this.error = 'Failed to load countries.';
+        this.countriesLoading = false;
+        this.cdr.detectChanges();
+      },
+    });
+
     this.goalId = this.route.snapshot.paramMap.get('id');
 
     if (this.goalId) {

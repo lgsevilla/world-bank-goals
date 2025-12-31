@@ -14,14 +14,36 @@
   }
 
   <label>
-    Country Code (ISO3)
-    <input type="text" [formControl]="form.controls.countryCode" />
-  </label>
+  Country
+  @if (countriesLoading) {
+    <p>Loading countries...</p>
+  } @else {
+    <select [formControl]="form.controls.countryCode">
+      <option value="">Select a country</option>
+      @for (c of countries; track c.id) {
+        <option [value]="c.id">{{ c.name }} ({{ c.id }})</option>
+      }
+    </select>
+  }
+</label>
+
+@if (form.controls.countryCode.touched && form.controls.countryCode.invalid) {
+  <small>Please select a country.</small>
+}
 
   <label>
-    Indicator ID
-    <input type="text" [formControl]="form.controls.indicatorId" />
-  </label>
+  Indicator
+  <select [formControl]="form.controls.indicatorId">
+    <option value="">Select an indicator</option>
+    @for (i of indicators; track i.id) {
+      <option [value]="i.id">{{ i.name }}</option>
+    }
+  </select>
+</label>
+
+@if (form.controls.indicatorId.touched && form.controls.indicatorId.invalid) {
+  <small>Please select an indicator.</small>
+}
 
   <label>
     Target Value
