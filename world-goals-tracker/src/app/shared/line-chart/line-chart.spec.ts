@@ -1,18 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { LineChart } from './line-chart';
+import { LineChartComponent } from './line-chart';
 
 describe('LineChart', () => {
-  let component: LineChart;
-  let fixture: ComponentFixture<LineChart>;
-
+  let component: LineChartComponent;
+  let fixture: ComponentFixture<LineChartComponent>;
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [LineChart]
+      declarations: [LineChartComponent]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(LineChart);
+    fixture = TestBed.createComponent(LineChartComponent);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

@@ -1,5 +1,11 @@
-<nav>
-  <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
-  <a routerLink="/explore" routerLinkActive="active">Explore</a>
-  <a routerLink="/goals" routerLinkActive="active">My Goals</a>
+<nav class="navbar">
+  <div class="brand">
+    <a routerLink="/">World Goals Tracker</a>
+  </div>
+
+  <div class="links">
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
+    <a routerLink="/explore" routerLinkActive="active">Explore</a>
+    <a routerLink="/goals" routerLinkActive="active">My Goals</a>
+  </div>
 </nav>

@@ -15,7 +15,7 @@
 
   <app-line-chart
     [points]="series"
-    [targetValue]="goal.targetValue ?? null"
+    [targetValue]="goal.targetValue"
     [title]="'Goal chart'"
     [subtitle]="goal.countryCode + ' · ' + goal.indicatorId"
   ></app-line-chart>
