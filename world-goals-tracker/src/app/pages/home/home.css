@@ -1,0 +1,56 @@
+.hero {
+  padding: 18px 0 10px 0;
+}
+
+.lead {
+  opacity: 0.85;
+  max-width: 70ch;
+  margin-top: 8px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  text-decoration: none;
+}
+
+.btn.primary {
+  border-color: #111;
+  font-weight: 600;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.card {
+  border: 1px solid #eee;
+  border-radius: 12px;
+  padding: 14px;
+}
+
+.card p {
+  opacity: 0.85;
+}
+
+.notes {
+  margin-top: 18px;
+  border-top: 1px solid #eee;
+  padding-top: 14px;
+}
+
+.notes ul {
+  margin: 8px 0 0;
+}

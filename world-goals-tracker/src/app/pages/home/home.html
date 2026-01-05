@@ -1,1 +1,47 @@
-<p>home works!</p>
+<section class="hero">
+  <h1>World Goals Tracker</h1>
+  <p class="lead">
+    Create personal goals using real World Bank indicators, track progress, and visualize trends over time.
+  </p>
+
+  <section class="actions">
+    <a class="btn primary" routerLink="/goals/new">+ Create a goal</a>
+    <a class="btn" routerLink="/goals">View my goals</a>
+    <a class="btn" routerLink="/explore">Explore countries</a>
+  </section>
+</section>
+
+<section class="grid">
+  <article class="card">
+    <h3>Explore</h3>
+    <p>
+      Browse countries and check indicators like population, GDP, CO₂ emissions, etc.
+    </p>
+    <a routerLink="/explore">Go to Explore →</a>
+  </article>
+
+  <article class="card">
+    <h3>Goals</h3>
+    <p>
+      Save goals (country + indicator + target) and keep them organized with search, filters, and batch delete.
+    </p>
+    <a routerLink="/goals">Go to My Goals →</a>
+  </article>
+
+  <article class="card">
+    <h3>Charts</h3>
+    <p>
+      Each goal has an interactive chart with hover details and a target line.
+    </p>
+    <a routerLink="/goals">Open a goal chart →</a>
+  </article>
+</section>
+
+<section class="notes">
+  <h3>How it works</h3>
+  <ul>
+    <li><strong>Read</strong> data from the World Bank API.</li>
+    <li><strong>Create/Update/Delete</strong> goals via MockAPI endpoints.</li>
+    <li><strong>Visualize</strong> indicator time series with an interactive SVG chart.</li>
+  </ul>
+</section>
