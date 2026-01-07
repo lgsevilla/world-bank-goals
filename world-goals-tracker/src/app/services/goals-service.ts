@@ -2,6 +2,7 @@ import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Goal } from '../models/goal';
+import { retry } from 'rxjs/operators';
 
 @Injectable({
   providedIn: 'root',
@@ -13,7 +14,7 @@ export class GoalsService {
   private readonly goalsUrl = `${this.baseUrl}/goals`;
 
   getGoals(): Observable<Goal[]> {
-    return this.http.get<Goal[]>(this.goalsUrl);
+    return this.http.get<Goal[]>(this.goalsUrl).pipe(retry(2));
   }
 
   getGoalById(id: string): Observable<Goal> {
