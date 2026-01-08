@@ -1,0 +1,1 @@
+:root{--bg: #f7f9fc;--surface: #ffffff;--border: #e5e7eb;--text: #111827;--muted: #6b7280;--primary: #2563eb;--primary-soft: #dbeafe;--success: #16a34a;--warning: #ca8a04;--danger: #dc2626}body{background:var(--bg);color:var(--text);margin:0;font-family:system-ui,-apple-system,BlinkMacSystemFont,sans-serif}
