@@ -15,19 +15,40 @@
     (mousemove)="onMouseMove($event)"
     (mouseleave)="onMouseLeave()"
   >
-    <line x1="40" y1="10" x2="40" y2="210" class="axis" />
-    <line x1="40" y1="210" x2="590" y2="210" class="axis" />
+    <line [attr.x1]="yAxisX" [attr.y1]="chart.top" [attr.x2]="yAxisX" [attr.y2]="xAxisY" class="axis" />
+    <line [attr.x1]="yAxisX" [attr.y1]="xAxisY" [attr.x2]="chart.left + chart.width" [attr.y2]="xAxisY" class="axis" />
+
+    @for (t of yTicks; track t) {
+      <line
+        [attr.x1]="yAxisX"
+        [attr.y1]="yFor(t)"
+        [attr.x2]="chart.left + chart.width"
+        [attr.y2]="yFor(t)"
+        class="grid"
+      />
+    }
+
+    <text [attr.x]="yAxisX" [attr.y]="viewBoxHeight - 8" text-anchor="start" class="axis-label">
+      {{ minX }}
+    </text>
+    <text [attr.x]="chart.left + chart.width" [attr.y]="viewBoxHeight - 8" text-anchor="end" class="axis-label">
+      {{ maxX }}
+    </text>
+
+    <text [attr.x]="chart.left + chart.width / 2" [attr.y]="viewBoxHeight - 2" text-anchor="middle" class="axis-title">
+      Year
+    </text>
 
     @if (targetValue != null) {
       <line
-        x1="40"
+        [attr.x1]="chart.left"
         [attr.y1]="yFor(targetValue)"
-        x2="590"
+        [attr.x2]="chart.left + chart.width"
         [attr.y2]="yFor(targetValue)"
         class="target-line"
       />
       <text
-        x="590"
+        [attr.x]="chart.left + chart.width"
         [attr.y]="yFor(targetValue) - 4"
         text-anchor="end"
         class="target-label"
@@ -41,20 +62,26 @@
     @for (p of cleanPoints; track p.year) {
       <circle
         [attr.cx]="xFor(p.year)"
-        [attr.cy]="yFor(p.value!)"
+        [attr.cy]="yFor(p.value)"
+        r="3"
+        class="dot-hit"
+        (mouseenter)="setHovered(p)"
+      ></circle>
+
+      <circle
+        [attr.cx]="xFor(p.year)"
+        [attr.cy]="yFor(p.value)"
         r="2"
         class="dot"
-      >
-        <title>{{ p.year }}: {{ p.value }}</title>
-      </circle>
+      ></circle>
     }
 
     @if (hovered) {
       <line
         [attr.x1]="hoverX"
-        y1="10"
+        [attr.y1]="chart.top"
         [attr.x2]="hoverX"
-        y2="210"
+        [attr.y2]="xAxisY"
         class="hover-line"
       />
       <circle
@@ -68,7 +95,7 @@
         [attr.y]="hoverY - 6"
         class="hover-label"
       >
-        {{ hovered.year }} · {{ hovered.value }}
+        {{ hovered.year }} · {{ formatValue(hovered.value) }}
       </text>
     }
   </svg>
